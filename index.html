@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Para que se vea bien en móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ingresa tu animal favorito</title>
+</head>
+
+<style>
+/* 
+   Estilos generales del body:
+   - Fuente básica
+   - Eliminación de márgenes
+   - Centrado vertical y horizontal
+   - Fondo gris suave
+   - Animación de entrada con fade + deslizamiento
+*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;                 /* Centra horizontal y vertical */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;                 /* Pantalla completa */
+    background-color: #f0f0f0;     /* Fondo gris claro */
+
+    /* Animación para que todo aparezca suavemente */
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0; /* Comienza invisible */
+}
+
+/* 
+   Animación fadeIn:
+   Hace que la pantalla aparezca con suavidad,
+   aumentando la opacidad y subiendo ligeramente.
+*/
+@keyframes fadeIn {
+    0% { 
+        opacity: 0; 
+        transform: translateY(20px); /* Un poco hacia abajo */
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0);    /* Posición normal */
+    }
+}
+
+/* 
+   Animación pop:
+   Aunque aquí no se use en el formulario,
+   la mantienes por si luego deseas animar elementos específicos.
+*/
+@keyframes pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.8); /* Más pequeño al inicio */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 
+   Estilo del formulario:
+   - Fondo blanco
+   - Bordes redondeados
+   - Sombra suave
+   - Separación interna
+*/
+form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Campo de texto */
+input[type="text"] {
+    width: 100%;              /* Ocupa todo el espacio disponible */
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;   /* Bordes grises */
+    border-radius: 4px;       /* Bordes redondeados */
+}
+
+/* Botón de enviar */
+button {
+    padding: 8px 20px;
+    background-color: #007bff; /* Azul elegante */
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;          /* Mano al pasar */
+}
+
+/* Estilo para títulos h1 (si algún día se usa) */
+h1 {
+    margin-top: 20px;
+}
+</style>
+
+<!-- "Le agregué CSS para que no se vea tan simple" -->
+
+<body>
+
+    <!-- 
+        Formulario principal donde el usuario ingresa su animal.
+        Envia los datos mediante método POST a la ruta /animal
+        para que Express los procese.
+    -->
+    <form action="/animal" method="post">
+        <label for="animal">Ingresa tu animal favorito:</label>
+
+        <!-- Campo donde el usuario escribe -->
+        <input type="text" id="animal" name="animal">
+
+        <!-- Botón para enviar -->
+        <button type="submit">Enviar</button>
+    </form>
+
+</body>
+</html>
